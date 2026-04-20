@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Santosh Momos – Raipur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #e85d04;
+      --orange-light: #fb8500;
+      --orange-dark: #9d0208;
+      --cream: #fff8f0;
+      --bg: #120400;
+      --bg2: #1e0800;
+      --bg3: #2a0e00;
+      --text: #ffeedd;
+      --muted: #c47a50;
+      --gold: #ffd166;
+      --green: #52b788;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse at 60% 20%, rgba(232,93,4,0.22) 0%, transparent 60%),
+        radial-gradient(ellipse at 10% 80%, rgba(251,133,0,0.12) 0%, transparent 50%),
+        linear-gradient(180deg, #1e0600 0%, #120300 60%, #0a0200 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 20px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,93,4,0.28) 0%, transparent 70%);
+      top: 10%; left: 50%; transform: translateX(-50%);
+      pointer-events: none;
+      animation: glowPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%,100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+    }
+
+    .momo-icon {
+      font-size: 80px;
+      line-height: 1;
+      animation: floatBig 3.5s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 8px 24px rgba(232,93,4,0.5));
+    }
+
+    @keyframes floatBig {
+      0%,100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-14px) rotate(4deg); }
+    }
+
+    .steam-container {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      height: 36px;
+      margin-bottom: 4px;
+    }
+
+    .steam-puff {
+      width: 10px;
+      border-radius: 50px;
+      background: rgba(255,255,255,0.3);
+      filter: blur(4px);
+      animation: steamUp 2.2s ease-out infinite;
+      transform-origin: bottom center;
+    }
+    .steam-puff:nth-child(1) { height: 22px; animation-delay: 0s; }
+    .steam-puff:nth-child(2) { height: 28px; animation-delay: 0.35s; }
+    .steam-puff:nth-child(3) { height: 20px; animation-delay: 0.7s; }
+
+    @keyframes steamUp {
+      0% { opacity: 0; transform: translateY(0) scaleX(1); }
+      40% { opacity: 0.7; }
+      100% { opacity: 0; transform: translateY(-30px) scaleX(1.8); }
+    }
+
+    .hero-brand {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(38px, 10vw, 52px);
+      font-weight: 800;
+      line-height: 1.05;
+      background: linear-gradient(135deg, #fb8500 0%, #ffd166 50%, #fb8500 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+      position: relative; z-index: 1;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .hero-sub {
+      font-family: 'Baloo 2', cursive;
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+      z-index: 1;
+    }
+
+    .hero-tagline {
+      margin-top: 18px;
+      font-size: 15px;
+      color: rgba(255,238,221,0.8);
+      line-height: 1.6;
+      z-index: 1;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 20px;
+      z-index: 1;
+    }
+
+    .badge {
+      background: rgba(232,93,4,0.18);
+      border: 1px solid rgba(232,93,4,0.45);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 12px;
+      color: #ffb87a;
+    }
+
+    .open-pill {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(82,183,136,0.15);
+      border: 1px solid var(--green);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 13px;
+      color: var(--green);
+      z-index: 1;
+      animation: pillPulse 2s ease-in-out infinite;
+    }
+
+    .open-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: dotBlink 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pillPulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(82,183,136,0); }
+      50% { box-shadow: 0 0 0 5px rgba(82,183,136,0.1); }
+    }
+
+    @keyframes dotBlink {
+      0%,100% { opacity: 1; } 50% { opacity: 0.3; }
+    }
+
+    .scroll-hint {
+      margin-top: 36px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      z-index: 1;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* ── PHOTO STRIP ── */
+    .strip {
+      padding: 24px 0 8px;
+      background: var(--bg2);
+      border-top: 1px solid rgba(232,93,4,0.15);
+      border-bottom: 1px solid rgba(232,93,4,0.15);
+    }
+
+    .strip-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 0 16px 10px;
+      scrollbar-width: none;
+    }
+    .strip-scroll::-webkit-scrollbar { display: none; }
+
+    .photo-card {
+      flex-shrink: 0;
+      width: 110px;
+      height: 90px;
+      border-radius: 14px;
+      background: rgba(232,93,4,0.12);
+      border: 1px solid rgba(232,93,4,0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .photo-card:active { transform: scale(0.96); border-color: var(--orange); }
+
+    .photo-icon { font-size: 32px; }
+    .photo-name { font-size: 10px; color: var(--muted); text-align: center; line-height: 1.3; }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 32px 16px 24px;
+    }
+
+    .sec-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--orange-light);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(to right, rgba(232,93,4,0.5), transparent);
+    }
+
+    /* ── MENU TABS ── */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid rgba(232,93,4,0.35);
+      background: transparent;
+      color: #c47a50;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* ── MENU CARDS ── */
+    .menu-section { display: none; }
+    .menu-section.visible { display: block; }
+
+    .cat-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin: 18px 0 10px;
+    }
+    .cat-label:first-child { margin-top: 0; }
+
+    .item-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(232,93,4,0.18);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .item-card:active { transform: scale(0.98); background: rgba(232,93,4,0.08); border-color: rgba(232,93,4,0.4); }
+
+    .item-left { display: flex; align-items: center; gap: 10px; }
+    .veg-mark {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--green);
+      border: 1.5px solid #2d6a4f;
+      flex-shrink: 0;
+    }
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .price-group { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .price-tag {
+      background: rgba(232,93,4,0.2);
+      border: 1px solid rgba(232,93,4,0.35);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      color: #ffb87a;
+      white-space: nowrap;
+    }
+    .price-tag strong { color: var(--orange-light); font-weight: 600; }
+
+    /* ── WHY CHOOSE ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .why-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(232,93,4,0.18);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+    }
+
+    .why-emoji {
+      font-size: 28px;
+      display: block;
+      margin-bottom: 8px;
+      animation: floatIcon 3.5s ease-in-out infinite;
+    }
+    .why-card:nth-child(2) .why-emoji { animation-delay: 0.6s; }
+    .why-card:nth-child(3) .why-emoji { animation-delay: 1.2s; }
+    .why-card:nth-child(4) .why-emoji { animation-delay: 1.8s; }
+    .why-card:nth-child(5) .why-emoji { animation-delay: 2.4s; }
+    .why-card:nth-child(6) .why-emoji { animation-delay: 3s; }
+
+    @keyframes floatIcon {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .why-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--orange-light);
+      margin-bottom: 4px;
+    }
+
+    .why-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+    /* ── CONTACT ── */
+    .contact-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(232,93,4,0.2);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px;
+      border-bottom: 1px solid rgba(232,93,4,0.1);
+    }
+    .contact-row:last-child { border-bottom: none; }
+
+    .c-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+    .c-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+    .c-value { font-size: 14px; color: var(--text); line-height: 1.6; }
+
+    /* ── MAP ── */
+    .map-box {
+      margin-top: 16px;
+      border: 1px solid rgba(232,93,4,0.22);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .map-visual {
+      height: 150px;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(255,255,255,0.04) 28px),
+        repeating-linear-gradient(90deg, transparent, transparent 27px, rgba(255,255,255,0.04) 28px),
+        #162216;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .map-road-h {
+      position: absolute;
+      left: 0; right: 0;
+      top: 50%; transform: translateY(-50%);
+      height: 10px;
+      background: rgba(255,200,80,0.12);
+      border-top: 1px dashed rgba(255,200,80,0.2);
+      border-bottom: 1px dashed rgba(255,200,80,0.2);
+    }
+
+    .map-road-v {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 42%; transform: translateX(-50%);
+      width: 10px;
+      background: rgba(255,200,80,0.12);
+      border-left: 1px dashed rgba(255,200,80,0.2);
+      border-right: 1px dashed rgba(255,200,80,0.2);
+    }
+
+    .map-pin-group {
+      position: absolute;
+      top: 20%;
+      left: 38%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: pinBounce 2.5s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    @keyframes pinBounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .map-pin-emoji { font-size: 38px; filter: drop-shadow(0 6px 14px rgba(232,93,4,0.7)); }
+    .map-pin-badge {
+      background: var(--orange);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .map-ripple {
+      position: absolute;
+      top: 24%; left: 35%;
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      border: 2px solid rgba(232,93,4,0.35);
+      animation: rippleOut 2.2s ease-out infinite;
+    }
+    .map-ripple-2 { animation-delay: 0.8s; }
+
+    @keyframes rippleOut {
+      0% { transform: scale(0.4); opacity: 1; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+
+    .map-area-label {
+      position: absolute;
+      bottom: 8px; right: 12px;
+      font-size: 9px;
+      color: rgba(255,200,80,0.4);
+      text-align: right;
+      line-height: 1.4;
+    }
+
+    .map-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.02);
+    }
+
+    .map-addr-text { font-size: 12px; color: var(--muted); line-height: 1.5; flex: 1; }
+
+    .maps-btn {
+      background: var(--orange);
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-left: 10px;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080100;
+      border-top: 1px solid rgba(232,93,4,0.2);
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .footer-logo { font-size: 36px; margin-bottom: 8px; }
+
+    .footer-name {
+      font-family: 'Baloo 2', cursive;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--orange-light);
+    }
+
+    .footer-addr { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+
+    .footer-copy {
+      margin-top: 14px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.1);
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(232,93,4,0.3), transparent);
+      margin: 0 0 8px;
+    }
+
+    /* Fade-in on scroll */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="steam-container">
+      <div class="steam-puff"></div>
+      <div class="steam-puff"></div>
+      <div class="steam-puff"></div>
+    </div>
+    <div class="momo-icon">🥟</div>
+    <div class="hero-brand">Santosh Momos</div>
+    <div class="hero-sub">The Momo Masters</div>
+    <div class="hero-tagline">Fresh, hot &amp; handcrafted with love 🤍<br>Your favourite street-side momo spot in Raipur</div>
+    <div class="hero-badges">
+      <span class="badge">🌿 100% Veg</span>
+      <span class="badge">🔥 Fresh Daily</span>
+      <span class="badge">💰 Super Affordable</span>
+    </div>
+    <div class="open-pill">
+      <span class="open-dot"></span>
+      Open 3:00 PM – 10:00 PM Daily
+    </div>
+    <div class="scroll-hint">▼ scroll down ▼</div>
+  </div>
+
+  <!-- PHOTO STRIP -->
+  <div class="strip fade-in">
+    <div class="strip-scroll">
+      <div class="photo-card"><div class="photo-icon">🥟</div><div class="photo-name">Steamed Momos</div></div>
+      <div class="photo-card"><div class="photo-icon">🍳</div><div class="photo-name">Fried Momos</div></div>
+      <div class="photo-card"><div class="photo-icon">🍲</div><div class="photo-name">Gravy Momos</div></div>
+      <div class="photo-card"><div class="photo-icon">🌮</div><div class="photo-name">Kurkure Momos</div></div>
+      <div class="photo-card"><div class="photo-icon">🌯</div><div class="photo-name">Momo Rolls</div></div>
+      <div class="photo-card"><div class="photo-icon">🍟</div><div class="photo-name">French Fries</div></div>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <section class="fade-in">
+    <div class="sec-title">🍽️ Our Menu</div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="showTab('all', this)">All</button>
+      <button class="tab-btn" onclick="showTab('steamed', this)">Steamed</button>
+      <button class="tab-btn" onclick="showTab('fried', this)">Fried</button>
+      <button class="tab-btn" onclick="showTab('gravy', this)">Gravy</button>
+      <button class="tab-btn" onclick="showTab('kurkure', this)">Kurkure</button>
+      <button class="tab-btn" onclick="showTab('snacks', this)">Snacks</button>
+    </div>
+
+    <!-- STEAMED -->
+    <div class="menu-section visible" data-tab="steamed">
+      <div class="cat-label">🥟 Steamed Momos</div>
+      <div class="item-card"><div class="item-left"><span class="veg-mark"></span><span class="item-name">Veg Momos</span></div><div class="price-group"><span class="price-tag">Half <strong>₹20</strong></span><span class="price-tag">Full <strong>₹30</strong></span></div></div>
+      <div class="item-card"><div class="item-left"><span class="veg-mark"></span><span class="item-name">Manchurian Momos</span></div><div class="price-group"><span class="price-tag">Half <strong>₹20</strong></span><span class="price-tag">Full <strong>₹30</strong></span></div></div>
+      <div class="item-card"><div class="item-left"><span class="veg-mark"></span><span class="item-name">Paneer Momos</span></div><div class="price-group"><span class="price-tag">Half <strong>₹30</strong></span><span class="price-tag">Full <strong>₹50</strong></span></div></div>
+    </div>
+
+    <!-- FRIED -->
+    <div class="menu-section visible" data-tab="fried">
+      <div class="cat-label">🍳 Fried Momos</div>
+      <div class="item-card"><div class="item-left"><span class="veg-mark"></span><span class="item-name">Veg Fried Momos</span></div><div class="price-group"><span class="price-tag">Half <strong>₹20</strong></span><span class="price-tag">Full <strong>₹40</strong></span></div></div>
+      <div class="item-card"><div class="item-left"><span class="veg-mark"></span><span class="item-name">Manchurian Fried Momos</span></div><div class="price-group"><span class="price-tag">Half <strong>₹20</strong></span><span class="price-tag">Full <strong>₹40</strong></span></div></div>
+      <div class="item-card"><div class="item-left"><span class="veg-mark"></span><span class="item-name">Paneer Fried Momos</span></div><div class="price-group"><span class="price-tag">Half <strong>₹40</strong></span><span class="price-tag">Full <strong>₹60</strong></span></div></div>
+    </div>
+
+    <!-- GRAVY -->
+    <div class="menu-section visible" data-tab="gravy">
+      <div class="cat-label">🍲 Gravy Momos</div>
+      <div class="item-card"><div class="item-left"><span class="veg-mark"></span><span class="item-name">Veg Gravy Momos</span></div><div class="price-group"><span class="price-tag">Half <strong>₹30</strong></span><span class="price-tag">Full <strong>₹50</strong></span></div></div>
+      <div class="item-card"><div class="item-left"><span class="veg-mark"></span><span class="item-name">Paneer Gravy Momos</span></div><div class="price-group"><span class="price-tag">Half <strong>₹40</strong></span><span class="price-tag">Full <strong>₹70</strong></span></div></div>
+      <div class="item-card"><div class="item-left"><span class="veg-mark"></span><span class="item-name">Manchurian Gravy Momos</span></div><div class="price-group"><span class="price-tag">Half <strong>₹30</strong></span><span class="price-tag">Full <strong>₹50</strong></span></div></div>
+    </div>
+
+    <!-- KURKURE -->
+    <div class="menu-section visible" data-tab="kurkure">
+      <div class="cat-label">🌮 Kurkure Momos</div>
+      <div class="item-card"><div class="item-left"><span class="veg-mark"></span><span class="item-name">Veg Kurkure Momos</span></div><div class="price-group"><span class="price-tag">Half <strong>₹30</strong></span><span class="price-tag">Full <strong>₹60</strong></span></div></div>
+      <div class="item-card"><div class="item-left"><span class="veg-mark"></span><span class="item-name">Paneer Kurkure Momos</span></div><div class="price-group"><span class="price-tag">Half <strong>₹40</strong></span><span class="price-tag">Full <strong>₹80</strong></span></div></div>
+      <div class="item-card"><div class="item-left"><span class="veg-mark"></span><span class="item-name">Manchurian Kurkure Momos</span></div><div class="price-group"><span class="price-tag">Half <strong>₹30</strong></span><span class="price-tag">Full <strong>₹60</strong></span></div></div>
+    </div>
+
+    <!-- SNACKS -->
+    <div class="menu-section visible" data-tab="snacks">
+      <div class="cat-label">🌯 Rolls &amp; Snacks</div>
+      <div class="item-card"><div class="item-left"><span class="veg-mark"></span><span class="item-name">Veg Roll</span></div><div class="price-group"><span class="price-tag">Half <strong>₹20</strong></span><span class="price-tag">Full <strong>₹40</strong></span></div></div>
+      <div class="item-card"><div class="item-left"><span class="veg-mark"></span><span class="item-name">Paneer Roll</span></div><div class="price-group"><span class="price-tag">Half <strong>₹30</strong></span><span class="price-tag">Full <strong>₹60</strong></span></div></div>
+      <div class="item-card"><div class="item-left"><span class="veg-mark"></span><span class="item-name">Chinese Pakoda</span></div><div class="price-group"><span class="price-tag">Half <strong>₹20</strong></span><span class="price-tag">Full <strong>₹40</strong></span></div></div>
+      <div class="item-card"><div class="item-left"><span class="veg-mark"></span><span class="item-name">Gravy Pakoda</span></div><div class="price-group"><span class="price-tag">Half <strong>₹30</strong></span><span class="price-tag">Full <strong>₹50</strong></span></div></div>
+      <div class="item-card"><div class="item-left"><span class="veg-mark"></span><span class="item-name">French Fries</span></div><div class="price-group"><span class="price-tag">Half <strong>₹20</strong></span><span class="price-tag">Full <strong>₹40</strong></span></div></div>
+      <div class="item-card"><div class="item-left"><span class="veg-mark"></span><span class="item-name">Gravy French Fries</span></div><div class="price-group"><span class="price-tag">Half <strong>₹30</strong></span><span class="price-tag">Full <strong>₹50</strong></span></div></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- WHY CHOOSE -->
+  <section class="fade-in">
+    <div class="sec-title">⭐ Why Choose Us?</div>
+    <div class="why-grid">
+      <div class="why-card"><span class="why-emoji">🥟</span><div class="why-title">Handcrafted Fresh</div><div class="why-desc">Made fresh every evening, never frozen</div></div>
+      <div class="why-card"><span class="why-emoji">🌿</span><div class="why-title">100% Veg</div><div class="why-desc">Pure vegetarian menu for everyone</div></div>
+      <div class="why-card"><span class="why-emoji">💸</span><div class="why-title">Best Prices</div><div class="why-desc">Street price, premium quality</div></div>
+      <div class="why-card"><span class="why-emoji">❤️</span><div class="why-title">Made with Love</div><div class="why-desc">Family recipe, community favourite</div></div>
+      <div class="why-card"><span class="why-emoji">🔥</span><div class="why-title">Always Hot</div><div class="why-desc">Served piping hot off the steamer</div></div>
+      <div class="why-card"><span class="why-emoji">🍴</span><div class="why-title">18+ Varieties</div><div class="why-desc">Something for every mood and taste</div></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section class="fade-in">
+    <div class="sec-title">📍 Find Us</div>
+
+    <div class="contact-box">
+      <div class="contact-row">
+        <span class="c-icon">🏠</span>
+        <div>
+          <div class="c-label">Address</div>
+          <div class="c-value">
+            Santosh Momos Centre<br>
+            Beside Shapeup Gym<br>
+            Shivanand Nagar, Sector-1<br>
+            <strong style="color:#fb8500;">Raipur, Chhattisgarh</strong>
+          </div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <span class="c-icon">🕒</span>
+        <div>
+          <div class="c-label">Timings</div>
+          <div class="c-value">
+            3:00 PM – 10:00 PM<br>
+            <span style="color:var(--green);font-size:13px;">Open daily • 7 days a week</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <span class="c-icon">📞</span>
+        <div>
+          <div class="c-label">Contact</div>
+          <div class="c-value">
+            Ask for Santosh bhaiya!<br>
+            <span style="color:var(--muted);font-size:13px;">Visit us and say hello 🙏</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="map-box">
+      <div class="map-visual">
+        <div class="map-road-h"></div>
+        <div class="map-road-v"></div>
+        <div class="map-ripple"></div>
+        <div class="map-ripple map-ripple-2"></div>
+        <div class="map-pin-group">
+          <div class="map-pin-emoji">📍</div>
+          <div class="map-pin-badge">Santosh Momos</div>
+        </div>
+        <div class="map-area-label">Shivanand Nagar<br>Sector-1, Raipur CG</div>
+      </div>
+      <div class="map-footer-row">
+        <div class="map-addr-text">📌 Beside Shapeup Gym,<br>Shivanand Nagar Sec-1, Raipur</div>
+        <a class="maps-btn" href="https://www.google.com/maps/search/Shivanand+Nagar+Sector+1+Raipur+Chhattisgarh" target="_blank">Open Maps ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">🥟</div>
+    <div class="footer-name">Santosh Momos</div>
+    <div class="footer-addr">
+      Beside Shapeup Gym, Shivanand Nagar Sector-1<br>
+      Raipur, Chhattisgarh<br>
+      Open: 3:00 PM – 10:00 PM Daily
+    </div>
+    <div class="footer-copy">© 2024 Santosh Momos. All momos reserved.</div>
+  </footer>
+
+  <script>
+    function showTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.menu-section').forEach(s => {
+        s.classList.toggle('visible', tab === 'all' || s.dataset.tab === tab);
+      });
+    }
+
+    // Scroll fade-in
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
